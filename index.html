@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153f38">
+  <meta name="description" content="Tableau de bord du projet de rénovation du sous-sol : tâches, pièces, planning, achats et suivi de l’humidité.">
+  <title>Rénovation du sous-sol</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <button class="brand" type="button" data-go-tab="dashboard" aria-label="Ouvrir la vue d’ensemble">
+        <span class="brand__mark" aria-hidden="true">SS</span>
+        <span class="brand__copy">
+          <strong>Rénovation sous-sol</strong>
+          <small id="headerUpdated">Suivi du chantier</small>
+        </span>
+      </button>
+
+      <nav class="tabs" role="tablist" aria-label="Rubriques du projet">
+        <button class="tab is-active" id="tab-dashboard" type="button" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-tab="dashboard">Vue d’ensemble</button>
+        <button class="tab" id="tab-rooms" type="button" role="tab" aria-selected="false" aria-controls="panel-rooms" data-tab="rooms">Pièces</button>
+        <button class="tab" id="tab-timeline" type="button" role="tab" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline">Planning</button>
+        <button class="tab" id="tab-purchases" type="button" role="tab" aria-selected="false" aria-controls="panel-purchases" data-tab="purchases">Achats</button>
+        <button class="tab" id="tab-tracking" type="button" role="tab" aria-selected="false" aria-controls="panel-tracking" data-tab="tracking">Suivi</button>
+        <button class="tab" id="tab-decisions" type="button" role="tab" aria-selected="false" aria-controls="panel-decisions" data-tab="decisions">Décisions</button>
+      </nav>
+
+      <button class="icon-button" id="openTools" type="button" aria-label="Sauvegarde et impression" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5M14 3v6h6M3 12h10m-3-3 3 3-3 3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="main-shell">
+    <section class="panel is-active" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" data-panel="dashboard">
+      <div class="hero">
+        <div class="hero__copy">
+          <div class="eyebrow">TABLEAU DE BORD VIVANT</div>
+          <h1>Le chantier, sans perdre le fil.</h1>
+          <p>Les décisions retenues, ce qui bloque les achats et le prochain travail utile — regroupés au même endroit.</p>
+          <div class="hero__badges">
+            <span>DPM + SPC</span>
+            <span>Lame ventilée 4–5 cm</span>
+            <span>VMC continue</span>
+            <span>Premier hiver surveillé</span>
+          </div>
+        </div>
+        <div class="progress-card" aria-label="Progression générale">
+          <div class="progress-ring" id="progressRing"><span id="progressValue">0%</span></div>
+          <div>
+            <strong id="progressText">0 tâche terminée</strong>
+            <small>Progression enregistrée sur cet appareil</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="local-note">
+        <div>
+          <strong>Le plan commun est à jour au <span id="dataUpdated"></span>.</strong>
+          <span>Cases cochées, notes et mesures restent privées dans ce navigateur.</span>
+        </div>
+        <button class="text-button" type="button" id="dashboardBackup">Sauvegarder mes données</button>
+      </div>
+
+      <div class="stats" id="dashboardStats" aria-label="Indicateurs du chantier"></div>
+
+      <div class="dashboard-grid">
+        <article class="surface surface--wide">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">PROCHAINES ACTIONS</span>
+              <h2>Ce qui fait avancer le chantier</h2>
+            </div>
+            <button class="text-button" type="button" data-go-tab="timeline">Voir tout le planning</button>
+          </div>
+          <div class="quick-tasks" id="nextTasks"></div>
+        </article>
+
+        <article class="surface">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">ACHATS SANS REGRET</span>
+              <h2>À acheter maintenant</h2>
+            </div>
+          </div>
+          <div id="buyNow"></div>
+          <button class="button button--soft button--full" type="button" data-go-tab="purchases">Ouvrir la liste complète</button>
+        </article>
+
+        <article class="surface surface--wide">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">CHEMIN D’AIR RETENU</span>
+              <h2>Dressing et chambre</h2>
+            </div>
+            <span class="status status--confirmed">Retenu</span>
+          </div>
+          <div class="air-flow" aria-label="Chemin d’air du dressing vers l’extraction VMC">
+            <div class="air-flow__node"><b>1</b><span>Pièce</span></div>
+            <div class="air-flow__arrow" aria-hidden="true">→</div>
+            <div class="air-flow__node"><b>2</b><span>Sous les meubles</span></div>
+            <div class="air-flow__arrow" aria-hidden="true">→</div>
+            <div class="air-flow__node"><b>3</b><span>Grilles basses</span></div>
+            <div class="air-flow__arrow" aria-hidden="true">→</div>
+            <div class="air-flow__node"><b>4</b><span>Lame 4–5 cm</span></div>
+            <div class="air-flow__arrow" aria-hidden="true">→</div>
+            <div class="air-flow__node"><b>5</b><span>Extraction haute Ø80</span></div>
+          </div>
+          <p class="callout callout--warning">La fermeture du dernier panneau attend le test fumée, meubles et plinthes dans leur configuration réelle.</p>
+        </article>
+
+        <article class="surface">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">POINTS BLOQUANTS</span>
+              <h2>Avant toute commande</h2>
+            </div>
+          </div>
+          <div class="compact-list" id="blockersList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" data-panel="rooms" hidden>
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow eyebrow--dark">PAR PIÈCE ET LOT</span>
+          <h1>Chaque zone, son montage et ses achats.</h1>
+          <p>Sélectionne une pièce pour voir uniquement les décisions, tâches et points de vigilance qui la concernent.</p>
+        </div>
+      </header>
+      <div class="room-picker" id="roomPicker" role="list" aria-label="Choisir une pièce"></div>
+      <div id="roomDetail"></div>
+    </section>
+
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" data-panel="timeline" hidden>
+      <header class="page-heading page-heading--split">
+        <div>
+          <span class="eyebrow eyebrow--dark">ORDRE DU CHANTIER</span>
+          <h1>Huit étapes pour éviter les reprises.</h1>
+          <p>Les achats et finitions restent volontairement derrière les contrôles qui les conditionnent.</p>
+        </div>
+        <div class="mini-progress" id="timelineProgress"></div>
+      </header>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="panel" id="panel-purchases" role="tabpanel" aria-labelledby="tab-purchases" data-panel="purchases" hidden>
+      <header class="page-heading page-heading--split">
+        <div>
+          <span class="eyebrow eyebrow--dark">LISTE D’ACHATS</span>
+          <h1>Acheter au bon moment.</h1>
+          <p>« Maintenant » signifie faible risque de regret. Le reste attend une mesure, une référence ou un calepinage.</p>
+        </div>
+        <div class="purchase-summary" id="purchaseSummary"></div>
+      </header>
+
+      <div class="filters" aria-label="Filtres de la liste d’achats">
+        <label>
+          <span>Pièce</span>
+          <select id="purchaseRoomFilter"></select>
+        </label>
+        <div class="filter-chips" id="purchaseTimingFilter" aria-label="Filtrer selon le moment d’achat"></div>
+      </div>
+
+      <div class="purchase-list" id="purchaseList"></div>
+
+      <article class="surface danger-zone">
+        <div class="section-heading">
+          <div>
+            <span class="kicker kicker--danger">DÉPENSES À BLOQUER</span>
+            <h2>Ne pas acheter maintenant</h2>
+          </div>
+        </div>
+        <ul id="doNotBuy"></ul>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-tracking" role="tabpanel" aria-labelledby="tab-tracking" data-panel="tracking" hidden>
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow eyebrow--dark">SUIVI DU PREMIER HIVER</span>
+          <h1>Mesurer avant que l’humidité ne se voie.</h1>
+          <p>Cible de travail : idéalement sous 60 % RH et jamais durablement au-dessus de 65 % dans le dressing fermé.</p>
+        </div>
+      </header>
+
+      <div class="tracking-grid">
+        <article class="surface surface--wide">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">TEMPÉRATURE ET HUMIDITÉ</span>
+              <h2>Journal des relevés</h2>
+            </div>
+            <span class="chart-legend"><i></i> Seuil d’alerte 65 %</span>
+          </div>
+          <form class="measure-form" id="measureForm">
+            <label><span>Date</span><input id="measureDate" type="date" required></label>
+            <label><span>Zone</span><select id="measureRoom" required></select></label>
+            <label><span>RH (%)</span><input id="measureRh" type="number" min="0" max="100" step="0.1" inputmode="decimal" required></label>
+            <label><span>Temp. (°C)</span><input id="measureTemp" type="number" min="-20" max="60" step="0.1" inputmode="decimal"></label>
+            <label class="measure-form__note"><span>Contexte</span><input id="measureNote" placeholder="Ex. pluie depuis 2 jours, dressing fermé"></label>
+            <button class="button" type="submit">Ajouter</button>
+          </form>
+          <div class="chart-wrap">
+            <canvas id="humidityChart" role="img" aria-label="Évolution des relevés d’humidité relative"></canvas>
+            <p id="emptyChart">Ajoute un premier relevé pour afficher la tendance.</p>
+          </div>
+          <div class="measurement-list" id="measurementList"></div>
+        </article>
+
+        <article class="surface">
+          <div class="section-heading">
+            <div>
+              <span class="kicker kicker--danger">UN SEUL SIGNAL SUFFIT</span>
+              <h2>Critères d’alerte</h2>
+            </div>
+          </div>
+          <div class="alert-list" id="alertList"></div>
+          <p class="callout callout--danger">Arrêt et investigation si l’un de ces signes apparaît. Le plan B ne se déclenche pas préventivement.</p>
+        </article>
+
+        <article class="surface surface--full">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">CARNET DE CHANTIER</span>
+              <h2>Notes personnelles</h2>
+            </div>
+            <button class="text-button" type="button" id="stampNote">Ajouter la date</button>
+          </div>
+          <textarea id="notes" rows="8" aria-label="Notes personnelles du chantier" placeholder="Dimensions, prix vus, questions aux artisans, références de produits…"></textarea>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" data-panel="decisions" hidden>
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow eyebrow--dark">JOURNAL DES DÉCISIONS</span>
+          <h1>Ce qui est retenu, probable ou encore ouvert.</h1>
+          <p>Le statut est plus important que la date : les éléments « à vérifier » bloquent les achats liés.</p>
+        </div>
+      </header>
+
+      <div class="decision-legend" id="decisionLegend"></div>
+      <div class="decision-list" id="decisionList"></div>
+
+      <article class="surface sources">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">RÉFÉRENCES TECHNIQUES</span>
+            <h2>Sources vérifiées</h2>
+          </div>
+        </div>
+        <div id="sourcesList"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button class="is-active" type="button" data-tab="dashboard"><span aria-hidden="true">⌂</span>Vue</button>
+    <button type="button" data-tab="rooms"><span aria-hidden="true">□</span>Pièces</button>
+    <button type="button" data-tab="timeline"><span aria-hidden="true">↳</span>Planning</button>
+    <button type="button" data-tab="purchases"><span aria-hidden="true">✓</span>Achats</button>
+    <button type="button" data-tab="tracking"><span aria-hidden="true">∿</span>Suivi</button>
+    <button type="button" data-tab="decisions"><span aria-hidden="true">≡</span>Décisions</button>
+  </nav>
+
+  <dialog class="tools-dialog" id="toolsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-heading">
+        <div>
+          <span class="kicker">DONNÉES LOCALES</span>
+          <h2>Sauvegarde et impression</h2>
+        </div>
+        <button class="icon-button icon-button--light" value="cancel" aria-label="Fermer" type="submit">×</button>
+      </div>
+      <section class="dialog-section">
+        <span class="kicker">MISE À JOUR DU PLAN</span>
+        <h3>Nouvelles décisions et nouveaux achats</h3>
+        <p>Importe le petit fichier de mise à jour fourni après nos discussions. Tes cases cochées, notes et mesures seront conservées.</p>
+        <p class="dialog-status" id="projectUpdateStatus"></p>
+        <div class="dialog-actions">
+          <label class="button" for="importProjectUpdate">Importer une mise à jour</label>
+          <input id="importProjectUpdate" type="file" accept="application/json,.json" hidden>
+          <button class="button button--soft" type="button" id="restorePublishedProject">Revenir à la version publiée</button>
+        </div>
+      </section>
+      <section class="dialog-section dialog-section--bordered">
+        <span class="kicker">MES DONNÉES PERSONNELLES</span>
+        <h3>Cases, notes et relevés</h3>
+        <p>Ces données ne sont pas publiées sur GitHub. Exporte-les pour les transférer sur un autre appareil ou les sauvegarder.</p>
+        <div class="dialog-actions">
+          <button class="button" type="button" id="exportData">Exporter en JSON</button>
+          <label class="button button--soft" for="importData">Importer une sauvegarde</label>
+          <input id="importData" type="file" accept="application/json,.json" hidden>
+          <button class="button button--soft" type="button" id="printPage">Imprimer / PDF</button>
+          <button class="button button--danger" type="button" id="resetData">Réinitialiser le suivi local</button>
+        </div>
+      </section>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="project-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Rénovation du sous-sol",
+  "short_name": "Sous-sol",
+  "description": "Plan de travaux, achats et suivi de l’humidité du sous-sol.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#153f38",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
